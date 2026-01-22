@@ -564,9 +564,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1945179788}
-        m_TargetAssemblyTypeName: UIHandler, Assembly-CSharp
-        m_MethodName: TogglePauseGame
+      - m_Target: {fileID: 1208504501}
+        m_TargetAssemblyTypeName: GameOfLife, Assembly-CSharp
+        m_MethodName: SelectPreviousGrid
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -918,9 +918,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1945179788}
-        m_TargetAssemblyTypeName: UIHandler, Assembly-CSharp
-        m_MethodName: TogglePauseGame
+      - m_Target: {fileID: 1208504501}
+        m_TargetAssemblyTypeName: GameOfLife, Assembly-CSharp
+        m_MethodName: SelectNextGrid
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1264,6 +1264,9 @@ MonoBehaviour:
   cellSprite: {fileID: 3816874954480551430, guid: 9d718cef22f5617478007d6ccb58b429, type: 3}
   deadCellSprite: {fileID: 1693870635026956566, guid: 5db688586ed3aaf488c4a77c6401f72a, type: 3}
   updateRate: 1
+  gameGrids:
+  - {fileID: 11400000, guid: 646d9dec8eceec94aa364b80f7f609e1, type: 2}
+  - {fileID: 11400000, guid: 7540eb9f80ad984408f4b6a7c5adb6bd, type: 2}
 --- !u!114 &1208504502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1312,8 +1315,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 150272091}
-  - {fileID: 586904723}
   - {fileID: 993891387}
+  - {fileID: 586904723}
   m_Father: {fileID: 1610852424}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GameOfLife : MonoBehaviour
@@ -8,18 +9,23 @@ public class GameOfLife : MonoBehaviour
     [SerializeField] private GameObject cellPrefab;
     [SerializeField] private Sprite cellSprite, deadCellSprite;
     [SerializeField] [Tooltip("Time in seconds between game updates")] private float updateRate = 1.0f;
+    [SerializeField] [Tooltip("Preset levels to cycle through with the arrows")] private List<GameGrid> gameGrids;
 
     public bool Paused { get; set; } = true;
 
     private Dictionary<Vector2Int, GameObject> cells = new();
     private float updateTimer = 0.0f;
     private float gridUnitSize; // Size of the grid cells in pixels computed based on the size of the cell/dead sprite
+    private int currentGameGridIndex = 0; // The index of the current game grid
 
     private void Awake()
     {
         Debug.Assert(cellSprite.rect.width == cellSprite.rect.height, "Cell sprite must be square");
         Debug.Assert(cellSprite.rect.width == deadCellSprite.rect.width, "Sprite for alive and dead cells must be the same size");
         gridUnitSize = cellSprite.rect.width / cellSprite.pixelsPerUnit;
+
+        Debug.Assert(gameGrids.Count != 0, "Please add at least one game grid");
+        SetGrid(currentGameGridIndex);
     }
 
     private void Update()
@@ -81,6 +87,18 @@ public class GameOfLife : MonoBehaviour
         return cells.TryGetValue(location, out GameObject _);
     }
 
+    public void SelectNextGrid()
+    {
+        int newGameGridIndex = (currentGameGridIndex + 1) % gameGrids.Count;
+        SetGrid(newGameGridIndex);
+    }
+
+    public void SelectPreviousGrid()
+    {
+        int newGameGridIndex = (currentGameGridIndex - 1 + gameGrids.Count) % gameGrids.Count;
+        SetGrid(newGameGridIndex);
+    }
+
     // Returns the number of living neighbours and a list of locations of dead neighbours
     private (int, List<Vector2Int>) CheckNeighbours(Vector2Int location)
     {
@@ -100,6 +118,29 @@ public class GameOfLife : MonoBehaviour
             }
 
         return (numLivingNeighbours, deadNeighbours);
+    }
+
+    private void KillAllCells()
+    {
+        foreach(Vector2Int location in cells.Keys.ToList())
+        {
+            KillCell(location);
+        }
+    }
+
+    // Sets the current cell layout to the grid at gridIndex in gameGrids
+    private void SetGrid(int gridIndex)
+    {
+        Debug.Assert(gridIndex < gameGrids.Count, "Tried to set current game grid to invalid index");
+        Debug.Assert(gameGrids[gridIndex] != null, $"Game grid at index {gridIndex} is null");
+
+        currentGameGridIndex = gridIndex;
+        KillAllCells();
+
+        foreach(Vector2Int location in gameGrids[currentGameGridIndex].locations)
+        {
+            SpawnCell(location);
+        }
     }
 
     private Vector3 GridPointToWorldPoint(Vector2Int gridPoint)
