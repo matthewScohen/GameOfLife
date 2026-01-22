@@ -170,7 +170,7 @@
                 {
                     "name": "negative",
                     "id": "8ec0080f-06f2-47e4-bfc3-cca59457eb10",
-                    "path": "<Mouse>/scroll/down",
+                    "path": "<Mouse>/scroll/up",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -181,7 +181,7 @@
                 {
                     "name": "positive",
                     "id": "e08650c8-2ce0-4729-b787-bb6e96044ef1",
-                    "path": "<Mouse>/scroll/up",
+                    "path": "<Mouse>/scroll/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
