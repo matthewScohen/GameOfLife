@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f9e44d6598423cb429ff9da323ad62c5
+guid: d0907a9619b25b943a253562ac065459
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 2048
       height: 2048
-    spriteID: 1f1f9a3547b958b40992bd73519cf3bc
+    spriteID: d7631dfe70046564784ebb327d5f6edf
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 2048
         height: 2048
-      spriteId: 1f1f9a3547b958b40992bd73519cf3bc
+      spriteId: d7631dfe70046564784ebb327d5f6edf
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

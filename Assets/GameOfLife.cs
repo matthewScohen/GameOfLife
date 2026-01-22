@@ -105,7 +105,7 @@ public class GameOfLife : MonoBehaviour
     private Vector3 GridPointToWorldPoint(Vector2Int gridPoint)
     {
         float worldX = gridPoint.x * gridUnitSize + (gridUnitSize / 2);
-        float worldY = gridPoint.y * gridUnitSize;
+        float worldY = gridPoint.y * gridUnitSize + (gridUnitSize / 2);
         return new Vector3(worldX, worldY, 0);
     }
 }
