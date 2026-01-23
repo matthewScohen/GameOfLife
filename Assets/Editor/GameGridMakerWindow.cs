@@ -63,5 +63,7 @@ public class GameGridMakerWindow : EditorWindow
             gameGrid.locations.Remove(location);
         else
             gameGrid.locations.Add(location);
+
+        EditorUtility.SetDirty(gameGrid); // This must be called to notify unity the asset has changed
     }
 }
