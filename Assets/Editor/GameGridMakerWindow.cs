@@ -8,7 +8,7 @@ public class GameGridMakerWindow : EditorWindow
 
     private const int CellSize = 25; // Size of each cell in pixels
     private const int OutlineWidth = 1; // Size of the outline around the cells in the grid in pixels
-    private static readonly Vector2Int GridCenterOffset = new(14,11); // How far to offset (0,0) from the top left cell (e.g. an offset of (5,7) puts (0,0) 5 cells right and 7 cells down from the top left cell)
+    private static readonly Vector2Int GridCenterOffset = new(14,11); // How far to offset (0,0) from the bottom left cell (e.g. an offset of (5,7) puts (0,0) 5 cells right and 7 cells down from the top left cell)
     private static readonly Vector2Int DefaultWindowSize = new(800,600); // Default size of the editor window in pixels
 
     [MenuItem("Tools/Level Map Editor")]
@@ -38,7 +38,7 @@ public class GameGridMakerWindow : EditorWindow
         for (int x = 0; x < position.width / CellSize; x++)
             for (int y = 0; y < position.height / CellSize; y++)
             {
-                Vector2Int location = new(x - GridCenterOffset.x, y - GridCenterOffset.y);
+                Vector2Int location = new(x - GridCenterOffset.x, -y + GridCenterOffset.y); // y is negated and the offset is added to orient the tool so the positive y axis points up to match the actual game
 
                 Rect cellRect = new(gridRegion.x + x * (CellSize + OutlineWidth), gridRegion.y + y * (CellSize + OutlineWidth), CellSize - OutlineWidth, CellSize - OutlineWidth);
                 bool filled = gameGrid.locations.Contains(location);

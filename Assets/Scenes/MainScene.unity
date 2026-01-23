@@ -358,7 +358,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 99
+  orthographic size: 300
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1263,10 +1263,12 @@ MonoBehaviour:
   cellPrefab: {fileID: 30498250002002641, guid: b28a852f999ab8e4b87cfa07dffc69eb, type: 3}
   cellSprite: {fileID: 3816874954480551430, guid: 9d718cef22f5617478007d6ccb58b429, type: 3}
   deadCellSprite: {fileID: 1693870635026956566, guid: 5db688586ed3aaf488c4a77c6401f72a, type: 3}
-  updateRate: 1
+  updateRate: 0.2
   gameGrids:
   - {fileID: 11400000, guid: 646d9dec8eceec94aa364b80f7f609e1, type: 2}
   - {fileID: 11400000, guid: 7540eb9f80ad984408f4b6a7c5adb6bd, type: 2}
+  - {fileID: 11400000, guid: 5962c46a031a7ab43be89d46b9e199bb, type: 2}
+  - {fileID: 11400000, guid: 9a4469886cca3e24d9dd8655c5f70f5d, type: 2}
 --- !u!114 &1208504502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1279,7 +1281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a80e165cf060a764692ef398e6905e85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
-  maxCameraSize: 240
+  maxCameraSize: 300
   minCameraSize: 75
   zoomSensitivity: 5
   gameCamera: {fileID: 519420031}
