@@ -14,6 +14,7 @@ public class InputHandler : MonoBehaviour
     [SerializeField] private GameOfLife gameOfLife;
 
     private readonly float CellSize = 20.48f;
+    private Vector2 mouseScreenPosition = Vector2.zero;
 
     public void OnMoveCamera(InputValue value)
     {
@@ -33,13 +34,14 @@ public class InputHandler : MonoBehaviour
         gameCamera.orthographicSize = Mathf.Clamp(newCameraSize, minCameraSize, maxCameraSize);
     }
 
-    private void OnClick(InputValue value)
+    private void OnMouseMove(InputValue value)
     {
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return;
-            
-        Vector3 mouseScreenPos = Mouse.current.position.ReadValue();
-        Vector3 clickWorldPoint = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+        mouseScreenPosition = value.Get<Vector2>();
+    }
+
+    private void OnClick()
+    {
+        Vector3 clickWorldPoint = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
         Vector2Int cellSpawnLocation = WorldPointToGridPoint(clickWorldPoint);
 
         if(gameOfLife.CellIsAlive(cellSpawnLocation))
