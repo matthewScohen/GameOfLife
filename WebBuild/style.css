@@ -1,0 +1,73 @@
+/* Full-page layout */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+/* Unity canvas fills entire screen */
+#unity-canvas {
+    width: 100%;
+    height: 100%;  /* full viewport height */
+    display: block;
+    background-color: black;
+}
+
+/* UI container floating over canvas */
+#ui-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 320px;
+    background-color: rgba(46, 46, 46, 0.85);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Headings inside UI */
+#ui-container h1 {
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
+/* Controls styling */
+#controls {
+    margin-top: 0;       /* remove space above */
+    padding: 0.5rem 1rem;
+    background-color: #2e2e2e;
+    border-radius: 8px;
+}
+
+#controls h3 {
+    margin-top: 0;       /* remove default margin above header */
+    margin-bottom: 0.5rem; /* small spacing below */
+}
+
+#controls ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#controls li {
+    padding-left: 1.2em;
+    margin-bottom: 0.5em;
+    position: relative;
+}
+
+#controls li::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    color: #00ffff;
+}
+
+a {
+    color: #00ffff;
+    text-decoration: underline;
+}

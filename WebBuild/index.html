@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game of Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Game description and controls -->
+    <div id="ui-container">
+        <h1>Conway's Game of Life</h1>
+        <p>
+            This is an implementation of <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life</a> made in Unity. The project repo is located <a href="https://github.com/matthewScohen/GameOfLife/">here</a>.
+        </p>
+        <div id="controls">
+            <h3>Controls</h3>
+            <ul>
+                <li>Click - Toggle cell state</li>
+                <li>Scroll - Zoom Camera</li>
+                <li>WASD/Arrow Keys - Move camera</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Unity canvas -->
+    <canvas id="unity-canvas" width=960 height=600></canvas>
+
+    <!-- Unity loader -->
+    <script src="Build/WebBuild.loader.js"></script>
+    <script>
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        dataUrl: "Build/WebBuild.data.br",
+        frameworkUrl: "Build/WebBuild.framework.js.br",
+        codeUrl: "Build/WebBuild.wasm.br",
+      });
+    </script>
+</body>
+</html>
