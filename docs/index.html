@@ -26,12 +26,12 @@
     <canvas id="unity-canvas" width=960 height=600></canvas>
 
     <!-- Unity loader -->
-    <script src="Build/WebBuild.loader.js"></script>
+    <script src="Build/docs.loader.js"></script>
     <script>
       createUnityInstance(document.querySelector("#unity-canvas"), {
-        dataUrl: "Build/WebBuild.data.br",
-        frameworkUrl: "Build/WebBuild.framework.js.br",
-        codeUrl: "Build/WebBuild.wasm.br",
+        dataUrl: "Build/docs.data",
+        frameworkUrl: "Build/docs.framework.js",
+        codeUrl: "Build/docs.wasm",
       });
     </script>
 </body>
